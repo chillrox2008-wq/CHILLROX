@@ -314,9 +314,9 @@ function parseOrderItem(tableName, item) {
   return null;
 }
 function getClient() {
-  const endpoint = process.env["APPWRITE_ENDPOINT"] || "https://cloud.appwrite.io/v1";
-  const projectId = process.env["APPWRITE_PROJECT_ID"] || "";
-  const apiKey = process.env["APPWRITE_API_KEY"] || "";
+  const endpoint = process.env["APPWRITE_ENDPOINT"] || "https://fra.cloud.appwrite.io/v1";
+  const projectId = process.env["APPWRITE_PROJECT_ID"] || "6b1c4066003ae8bcb6fe";
+  const apiKey = process.env["APPWRITE_API_KEY"] || "standard_26bbc1f650e950fb8e91684b65c927692065d312a85703c77096b0c9368d750e68255296ba210d0cd893af00886c722ba7134fa6ac1deecced200acb674645267c39c708311baeeefaa87c2016314cb39249de043ddfad283e2c1d37c3b617a01f678aa7659ea7e9f1875ff198de6ea61a6dda4ea3bce7422c37f9d5820ad4de";
   const databaseId = process.env["APPWRITE_DATABASE_ID"] || "chillrox";
   const client = new Client().setEndpoint(endpoint).setProject(projectId).setKey(apiKey);
   return { tablesDb: new TablesDB(client), databaseId };
@@ -608,8 +608,8 @@ function createAppwriteDb() {
 }
 
 // src/db/index.ts
-var useAppwrite = Boolean(process.env["APPWRITE_PROJECT_ID"] && process.env["APPWRITE_API_KEY"]);
-var useExternalPostgres = !useAppwrite && Boolean(process.env["SQL_HOST"]);
+var useExternalPostgres = Boolean(process.env["SQL_HOST"]);
+var useAppwrite = !useExternalPostgres && (Boolean(process.env["APPWRITE_PROJECT_ID"] && process.env["APPWRITE_API_KEY"]) || Boolean(process.env["VERCEL"]));
 var createPool = () => {
   if (!global._postgresPool) {
     const require2 = createRequire(import.meta.url);

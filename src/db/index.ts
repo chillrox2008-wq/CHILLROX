@@ -11,8 +11,11 @@ declare global {
   var _pgliteClient: PGlite | undefined;
 }
 
-const useAppwrite = Boolean(process.env['APPWRITE_PROJECT_ID'] && process.env['APPWRITE_API_KEY']);
-const useExternalPostgres = !useAppwrite && Boolean(process.env['SQL_HOST']);
+const useExternalPostgres = Boolean(process.env['SQL_HOST']);
+const useAppwrite =
+  !useExternalPostgres &&
+  (Boolean(process.env['APPWRITE_PROJECT_ID'] && process.env['APPWRITE_API_KEY']) ||
+    Boolean(process.env['VERCEL']));
 
 export const createPool = () => {
   if (!global._postgresPool) {
