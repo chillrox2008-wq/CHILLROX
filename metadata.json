@@ -1,0 +1,6 @@
+{
+  "name": "CHILLROX",
+  "description": "CHILLROX — Your World, Delivered. Bilingual luxury e-commerce storefront and enterprise administration platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
