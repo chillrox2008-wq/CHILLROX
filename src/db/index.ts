@@ -43,6 +43,11 @@ function createDb() {
   if (useExternalPostgres) {
     return drizzle(createPool(), { schema });
   }
+  if (process.env['VERCEL']) {
+    // On Vercel serverless, avoid loading PGlite WASM at module load time;
+    // ensureDbReady() will surface a clear JSON error if Appwrite env vars are missing.
+    return createAppwriteDb();
+  }
   if (!global._pgliteClient) {
     const require = createRequire(import.meta.url);
     const { PGlite } = require('@electric-sql/pglite') as typeof import('@electric-sql/pglite');
@@ -58,6 +63,11 @@ export const db = createDb() as ReturnType<typeof drizzle<typeof schema>>;
 export async function ensureDbReady(): Promise<void> {
   if (useAppwrite) {
     return ensureAppwriteReady();
+  }
+  if (process.env['VERCEL'] && !useExternalPostgres) {
+    throw new Error(
+      'Missing APPWRITE_PROJECT_ID or APPWRITE_API_KEY in Vercel Environment Variables.',
+    );
   }
   if (useExternalPostgres) return;
   if (!schemaReadyPromise) {

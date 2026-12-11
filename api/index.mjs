@@ -636,6 +636,9 @@ function createDb() {
   if (useExternalPostgres) {
     return drizzle(createPool(), { schema: schema_exports });
   }
+  if (process.env["VERCEL"]) {
+    return createAppwriteDb();
+  }
   if (!global._pgliteClient) {
     const require3 = createRequire(import.meta.url);
     const { PGlite } = require3("@electric-sql/pglite");
@@ -649,6 +652,11 @@ var db = createDb();
 async function ensureDbReady() {
   if (useAppwrite) {
     return ensureAppwriteReady();
+  }
+  if (process.env["VERCEL"] && !useExternalPostgres) {
+    throw new Error(
+      "Missing APPWRITE_PROJECT_ID or APPWRITE_API_KEY in Vercel Environment Variables."
+    );
   }
   if (useExternalPostgres) return;
   if (!schemaReadyPromise) {
