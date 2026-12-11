@@ -1,32 +1,21 @@
 import type { Request, Response, NextFunction } from 'express';
-import type { DecodedIdToken } from 'firebase-admin/auth';
 
-async function getAdminAuth() {
-  const mod = await import('../lib/firebase-admin.ts');
-  return mod.adminAuth;
+export interface AuthUser {
+  uid: string;
+  email?: string;
+  name?: string;
+  picture?: string;
 }
 
 export interface AuthRequest extends Request {
-  user?: DecodedIdToken;
+  user?: AuthUser;
 }
 
 export const optionalAuth = async (
-  req: AuthRequest,
+  _req: AuthRequest,
   _res: Response,
   next: NextFunction,
 ): Promise<void> => {
-  const authHeader = req.headers.authorization;
-  if (authHeader && authHeader.startsWith('Bearer ')) {
-    const token = authHeader.slice('Bearer '.length).trim();
-    if (token) {
-      try {
-        const adminAuth = await getAdminAuth();
-        req.user = await adminAuth.verifyIdToken(token);
-      } catch {
-        // Invalid optional token treated as anonymous
-      }
-    }
-  }
   next();
 };
 
@@ -35,26 +24,9 @@ export const requireAuth = async (
   res: Response,
   next: NextFunction,
 ): Promise<void> => {
-  const authHeader = req.headers.authorization;
-  if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    res.status(401).json({ error: 'Unauthorized: Missing token' });
+  if (!req.user) {
+    res.status(401).json({ error: 'Unauthorized' });
     return;
   }
-
-  const token = authHeader.slice('Bearer '.length).trim();
-  if (!token) {
-    res.status(401).json({ error: 'Unauthorized: Empty token' });
-    return;
-  }
-
-  try {
-    const adminAuth = await getAdminAuth();
-    req.user = await adminAuth.verifyIdToken(token);
-    next();
-    return;
-  } catch (error) {
-    console.error('Error verifying Firebase ID token:', error);
-    res.status(401).json({ error: 'Unauthorized: Invalid token' });
-    return;
-  }
+  next();
 };

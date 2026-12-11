@@ -1,6 +1,4 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { onAuthStateChanged, type User } from 'firebase/auth';
-import { auth, authFetch, logOut, signInWithGoogle } from '../lib/firebase';
 import type {
   BannerItem,
   Category,
@@ -45,7 +43,6 @@ interface StoreContextValue {
   sellers: SellerProfile[];
   settings: StoreSettingsData;
   supportTickets: SupportTicket[];
-  firebaseUser: User | null;
   staffUser: StaffSessionUser | null;
   staffPermissions: Record<string, boolean>;
   authToken: string | null;
@@ -61,8 +58,6 @@ interface StoreContextValue {
   ) => Promise<{ ok: boolean; error?: string; role?: string }>;
   logoutStaff: () => void;
   adminFetch: (input: string, init?: RequestInit) => Promise<Response>;
-  handleGoogleSignIn: () => Promise<void>;
-  handleSignOut: () => Promise<void>;
   setProducts: React.Dispatch<React.SetStateAction<Product[]>>;
   setCategories: React.Dispatch<React.SetStateAction<Category[]>>;
   setOrders: React.Dispatch<React.SetStateAction<Order[]>>;
@@ -125,7 +120,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [sellers, setSellers] = useState<SellerProfile[]>([]);
   const [settings, setSettings] = useState<StoreSettingsData>(DEFAULT_SETTINGS);
   const [supportTickets, setSupportTickets] = useState<SupportTicket[]>([]);
-  const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
 
   // Staff session token kept strictly in React memory (never persisted in localStorage)
   const [authToken, setAuthToken] = useState<string | null>(null);
@@ -168,20 +162,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => {
     refreshStore();
   }, [refreshStore]);
-
-  useEffect(() => {
-    const unsub = onAuthStateChanged(auth, async (user) => {
-      setFirebaseUser(user);
-      if (user) {
-        try {
-          await authFetch('/api/auth/sync', { method: 'POST' });
-        } catch {
-          // Silent sync fallback
-        }
-      }
-    });
-    return () => unsub();
-  }, []);
 
   const loginWithPhone = async (phone: string, password: string) => {
     try {
@@ -249,20 +229,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [authToken],
   );
 
-  const handleGoogleSignIn = async () => {
-    const cred = await signInWithGoogle();
-    if (cred.user) {
-      await authFetch('/api/auth/sync', { method: 'POST' });
-      await refreshStore();
-    }
-  };
-
-  const handleSignOut = async () => {
-    await logOut();
-    setDemoUserEmail(null);
-    logoutStaff();
-  };
-
   return (
     <StoreContext.Provider
       value={{
@@ -282,7 +248,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         sellers,
         settings,
         supportTickets,
-        firebaseUser,
         staffUser,
         staffPermissions,
         authToken,
@@ -293,8 +258,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         registerWithPhone,
         logoutStaff,
         adminFetch,
-        handleGoogleSignIn,
-        handleSignOut,
         setProducts,
         setCategories,
         setOrders,
