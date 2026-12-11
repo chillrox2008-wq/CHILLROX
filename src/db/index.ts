@@ -1,8 +1,8 @@
 import 'dotenv/config';
+import { createRequire } from 'node:module';
 import { drizzle } from 'drizzle-orm/node-postgres';
-import { drizzle as drizzlePglite } from 'drizzle-orm/pglite';
-import { PGlite } from '@electric-sql/pglite';
-import { Pool } from 'pg';
+import type { PGlite } from '@electric-sql/pglite';
+import type { Pool } from 'pg';
 import * as schema from './schema.ts';
 import { createAppwriteDb, ensureAppwriteReady } from './appwriteDb.ts';
 
@@ -16,6 +16,8 @@ const useExternalPostgres = !useAppwrite && Boolean(process.env['SQL_HOST']);
 
 export const createPool = () => {
   if (!global._postgresPool) {
+    const require = createRequire(import.meta.url);
+    const { Pool } = require('pg') as typeof import('pg');
     global._postgresPool = new Pool({
       host: process.env['SQL_HOST'],
       user: process.env['SQL_USER'],
@@ -42,8 +44,12 @@ function createDb() {
     return drizzle(createPool(), { schema });
   }
   if (!global._pgliteClient) {
+    const require = createRequire(import.meta.url);
+    const { PGlite } = require('@electric-sql/pglite') as typeof import('@electric-sql/pglite');
     global._pgliteClient = new PGlite();
   }
+  const require = createRequire(import.meta.url);
+  const { drizzle: drizzlePglite } = require('drizzle-orm/pglite') as typeof import('drizzle-orm/pglite');
   return drizzlePglite(global._pgliteClient, { schema });
 }
 
