@@ -148,7 +148,7 @@ export const AuthSplitPage: React.FC<AuthSplitPageProps> = ({
             </div>
             <span className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/65 border border-[#C69A45]/50 text-[#F4D48A] text-xs font-bold">
               <Crown className="w-4 h-4" />
-              <span>{locale === 'ar' ? 'بوابة الإدارة' : 'STAFF PORTAL'}</span>
+              <span>{locale === 'ar' ? 'بوابة العملاء' : 'CUSTOMER PORTAL'}</span>
             </span>
           </div>
 
@@ -158,27 +158,27 @@ export const AuthSplitPage: React.FC<AuthSplitPageProps> = ({
               <Sparkles className="w-4 h-4" />
               <span>
                 {locale === 'ar'
-                  ? 'دخول الموظفين والمديرين فقط — المتسوقون يطلبون بدون حساب'
-                  : 'STAFF & ADMIN ACCESS ONLY · SHOPPERS BUY AS GUESTS'}
+                  ? 'تسوق أسرع · متابعة فورية للطلبات · عروض حصرية'
+                  : 'FASTER CHECKOUT · LIVE ORDER TRACKING · EXCLUSIVE OFFERS'}
               </span>
             </div>
 
             <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-[1.15]">
               {locale === 'ar' ? (
                 <>
-                  تحكم كامل في <span className="gold-text-gradient">متجر تشيلروكس</span> بالصلاحيات الذكية.
+                  تجربة تسوق فاخرة في <span className="gold-text-gradient">متجر تشيلروكس</span> بكل سهولة.
                 </>
               ) : (
                 <>
-                  Command <span className="gold-text-gradient">CHILLROX</span> with Precision & Authority.
+                  Experience <span className="gold-text-gradient">CHILLROX</span> Shopping Without Limits.
                 </>
               )}
             </h1>
 
             <p className="text-base text-[#DED8CC] leading-relaxed max-w-lg">
               {locale === 'ar'
-                ? 'سجّل الدخول برقم التليفون وكلمة المرور لإدارة المنتجات، متابعة الطلبات، وتوزيع صلاحيات فريق العمل بأمان تام.'
-                : 'Sign in with your verified staff phone number and password to publish luxury inventory, fulfill orders, and manage team permissions.'}
+                ? 'سجّل الدخول برقم التليفون أو البريد الإلكتروني لمتابعة طلباتك، حفظ منتجاتك المفضلة، وإتمام الشراء بسرعة وأمان تام.'
+                : 'Sign in with your phone number or email to track your orders, save your favorite items, and enjoy fast, secure checkout.'}
             </p>
           </div>
 
@@ -188,12 +188,12 @@ export const AuthSplitPage: React.FC<AuthSplitPageProps> = ({
               <ShieldCheck className="w-5 h-5 text-[#E5B653] shrink-0 mt-0.5" />
               <div>
                 <div className="text-sm font-bold text-white">
-                  {locale === 'ar' ? 'تشفير متقدم' : 'Role-Based Security'}
+                  {locale === 'ar' ? 'حماية وأمان لبياناتك' : 'Secure Account'}
                 </div>
                 <div className="text-xs text-[#C7C0B4] mt-0.5">
                   {locale === 'ar'
-                    ? 'صلاحيات مخصصة لكل موظف ومدير'
-                    : 'Granular module access per staff role'}
+                    ? 'حفظ آمن لعناوينك وبيانات طلباتك'
+                    : 'Your addresses and orders stay protected'}
                 </div>
               </div>
             </div>
@@ -201,12 +201,12 @@ export const AuthSplitPage: React.FC<AuthSplitPageProps> = ({
               <Phone className="w-5 h-5 text-[#E5B653] shrink-0 mt-0.5" />
               <div>
                 <div className="text-sm font-bold text-white">
-                  {locale === 'ar' ? 'رقم التليفون والباسورد' : 'Phone + Password Auth'}
+                  {locale === 'ar' ? 'دخول سريع وسهل' : 'Fast & Easy Access'}
                 </div>
                 <div className="text-xs text-[#C7C0B4] mt-0.5">
                   {locale === 'ar'
-                    ? 'دخول فوري وسريع لفريق التشغيل'
-                    : 'Fast verification for store operators'}
+                    ? 'متابعة لحظية لحالة الشحن والطلبات'
+                    : 'Instant tracking for all your orders'}
                 </div>
               </div>
             </div>
@@ -350,7 +350,7 @@ export const AuthSplitPage: React.FC<AuthSplitPageProps> = ({
                       type={mode === 'register' ? 'tel' : 'text'}
                       required
                       dir="ltr"
-                      placeholder={mode === 'register' ? '+20 10 1234 5678' : 'admin@chillrox.com'}
+                      placeholder={mode === 'register' ? '+20 10 1234 5678' : 'name@example.com'}
                       value={identifier}
                       onChange={(e) => setIdentifier(e.target.value)}
                       className="w-full ps-12 pe-4 py-3.5 rounded-2xl border border-[#E8E3DA] bg-[#FAF9F6] text-base tabular-nums focus:outline-none focus:border-[#C69A45] focus:bg-white transition-colors"
@@ -419,7 +419,7 @@ export const AuthSplitPage: React.FC<AuthSplitPageProps> = ({
                   onClick={() => onNavigate({ view: 'track' })}
                   className="font-bold text-[#A47924] hover:text-[#101010] cursor-pointer"
                 >
-                  {locale === 'ar' ? 'تتبع طلبات العملاء' : 'Track Customer Orders'}
+                  {locale === 'ar' ? 'تتبع طلبك' : 'Track Your Order'}
                 </button>
               </div>
             </div>
