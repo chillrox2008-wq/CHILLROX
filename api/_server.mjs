@@ -1,8 +1,48 @@
 var __defProp = Object.defineProperty;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __esm = (fn, res) => function __init() {
+  return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+};
 var __export = (target, all) => {
   for (var name in all)
     __defProp(target, name, { get: all[name], enumerable: true });
 };
+
+// firebase-applet-config.json
+var firebase_applet_config_default;
+var init_firebase_applet_config = __esm({
+  "firebase-applet-config.json"() {
+    firebase_applet_config_default = {
+      projectId: "reliable-chassis-nlhpf",
+      appId: "1:347409775282:web:c1e4e09b15ad83210667ab",
+      apiKey: "AIzaSyDQZJazJTpiCSr6qRhmi4baIlfBExCo8TY",
+      authDomain: "reliable-chassis-nlhpf.firebaseapp.com",
+      storageBucket: "reliable-chassis-nlhpf.firebasestorage.app",
+      messagingSenderId: "347409775282",
+      measurementId: "",
+      oAuthClientId: "347409775282-s50iog97qr42btsp411lv57k251vl2p7.apps.googleusercontent.com",
+      recaptchaSiteKey: ""
+    };
+  }
+});
+
+// src/lib/firebase-admin.ts
+var firebase_admin_exports = {};
+__export(firebase_admin_exports, {
+  adminAuth: () => adminAuth
+});
+import { initializeApp, getApps, getApp } from "firebase-admin/app";
+import { getAuth } from "firebase-admin/auth";
+var adminApp, adminAuth;
+var init_firebase_admin = __esm({
+  "src/lib/firebase-admin.ts"() {
+    init_firebase_applet_config();
+    adminApp = getApps().length ? getApp() : initializeApp({
+      projectId: firebase_applet_config_default.projectId
+    });
+    adminAuth = getAuth(adminApp);
+  }
+});
 
 // server.ts
 import "dotenv/config";
@@ -1918,37 +1958,19 @@ async function ensureSeeded() {
   return seedPromise;
 }
 
-// src/lib/firebase-admin.ts
-import { initializeApp, getApps, getApp } from "firebase-admin/app";
-import { getAuth } from "firebase-admin/auth";
-
-// firebase-applet-config.json
-var firebase_applet_config_default = {
-  projectId: "reliable-chassis-nlhpf",
-  appId: "1:347409775282:web:c1e4e09b15ad83210667ab",
-  apiKey: "AIzaSyDQZJazJTpiCSr6qRhmi4baIlfBExCo8TY",
-  authDomain: "reliable-chassis-nlhpf.firebaseapp.com",
-  storageBucket: "reliable-chassis-nlhpf.firebasestorage.app",
-  messagingSenderId: "347409775282",
-  measurementId: "",
-  oAuthClientId: "347409775282-s50iog97qr42btsp411lv57k251vl2p7.apps.googleusercontent.com",
-  recaptchaSiteKey: ""
-};
-
-// src/lib/firebase-admin.ts
-var adminApp = getApps().length ? getApp() : initializeApp({
-  projectId: firebase_applet_config_default.projectId
-});
-var adminAuth = getAuth(adminApp);
-
 // src/middleware/auth.ts
+async function getAdminAuth() {
+  const mod = await Promise.resolve().then(() => (init_firebase_admin(), firebase_admin_exports));
+  return mod.adminAuth;
+}
 var optionalAuth = async (req, _res, next) => {
   const authHeader = req.headers.authorization;
   if (authHeader && authHeader.startsWith("Bearer ")) {
     const token = authHeader.slice("Bearer ".length).trim();
     if (token) {
       try {
-        req.user = await adminAuth.verifyIdToken(token);
+        const adminAuth2 = await getAdminAuth();
+        req.user = await adminAuth2.verifyIdToken(token);
       } catch {
       }
     }

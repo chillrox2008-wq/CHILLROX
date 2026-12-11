@@ -1,6 +1,10 @@
 import type { Request, Response, NextFunction } from 'express';
 import type { DecodedIdToken } from 'firebase-admin/auth';
-import { adminAuth } from '../lib/firebase-admin.ts';
+
+async function getAdminAuth() {
+  const mod = await import('../lib/firebase-admin.ts');
+  return mod.adminAuth;
+}
 
 export interface AuthRequest extends Request {
   user?: DecodedIdToken;
@@ -16,6 +20,7 @@ export const optionalAuth = async (
     const token = authHeader.slice('Bearer '.length).trim();
     if (token) {
       try {
+        const adminAuth = await getAdminAuth();
         req.user = await adminAuth.verifyIdToken(token);
       } catch {
         // Invalid optional token treated as anonymous
@@ -43,6 +48,7 @@ export const requireAuth = async (
   }
 
   try {
+    const adminAuth = await getAdminAuth();
     req.user = await adminAuth.verifyIdToken(token);
     next();
     return;
