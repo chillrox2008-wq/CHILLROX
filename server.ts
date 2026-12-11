@@ -256,7 +256,8 @@ app.get('/api/bootstrap', optionalAuth, async (_req, res) => {
     });
   } catch (error) {
     console.error('Bootstrap error:', error);
-    res.status(500).json({ error: 'Unable to load store data. Please try again.' });
+    const details = error instanceof Error ? error.message : String(error);
+    res.status(500).json({ error: 'Unable to load store data. Please try again.', details });
   }
 });
 
