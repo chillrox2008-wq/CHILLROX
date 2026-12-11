@@ -3,7 +3,6 @@ import {
   BarChart3,
   Bell,
   CreditCard,
-  Crown,
   ExternalLink,
   Globe,
   Home,
@@ -90,7 +89,6 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
   const [notifOpen, setNotifOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [upgradeModal, setUpgradeModal] = useState(false);
 
   const pendingOrdersCount = orders.filter(
     (o) => o.fulfillmentStatus === 'pending' || o.fulfillmentStatus === 'processing',
@@ -227,26 +225,8 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
         })}
       </nav>
 
-      {/* Bottom Upgrade Card & Copyright */}
-      <div className="relative z-10 p-3.5 border-t border-white/10 space-y-3">
-        <div className="rounded-2xl bg-gradient-to-br from-[#1A160D] to-[#0D0D0D] border border-[#C69A45]/35 p-3.5">
-          <div className="flex items-start gap-2.5">
-            <div className="w-9 h-9 rounded-full bg-[#C69A45]/20 border border-[#C69A45]/50 flex items-center justify-center shrink-0">
-              <Crown className="w-4 h-4 text-[#E5B653]" />
-            </div>
-            <div>
-              <div className="text-xs font-bold text-white leading-tight">{t.admin.upgradeTitle}</div>
-              <div className="text-[11px] text-[#B8B8B8] mt-0.5 leading-snug">{t.admin.upgradeDesc}</div>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => setUpgradeModal(true)}
-            className="mt-3 w-full gold-gradient gold-gradient-hover text-[#101010] font-bold text-xs py-2 rounded-full cursor-pointer"
-          >
-            {t.admin.upgradeBtn} →
-          </button>
-        </div>
+      {/* Bottom Copyright */}
+      <div className="relative z-10 p-3.5 border-t border-white/10">
         <div className="text-[11px] text-center text-[#777777]">{t.brand.copyright}</div>
       </div>
     </div>
@@ -540,32 +520,6 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
         </div>
       )}
 
-      {/* Enterprise Plan Modal */}
-      {upgradeModal && (
-        <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-          <div className="bg-[#101010] text-white border border-[#C69A45]/50 rounded-2xl max-w-md w-full p-6 space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-[#F4D48A] font-display font-bold text-base">
-                <Crown className="w-5 h-5" />
-                <span>CHILLROX Enterprise Tier</span>
-              </div>
-              <button type="button" onClick={() => setUpgradeModal(false)} className="cursor-pointer">
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <p className="text-sm text-[#D5CFC3] leading-relaxed">
-              Your workspace is currently running the full CHILLROX Enterprise Suite with multi-vendor readiness, real PostgreSQL persistence, and bilingual RTL/LTR analytics.
-            </p>
-            <button
-              type="button"
-              onClick={() => setUpgradeModal(false)}
-              className="w-full gold-gradient text-[#101010] font-bold text-sm py-3 rounded-xl cursor-pointer"
-            >
-              Got it
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 };
